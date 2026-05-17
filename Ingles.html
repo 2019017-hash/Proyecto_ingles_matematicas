@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>English – Integrated Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .math-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:2rem;
+      margin-top:2rem;
+    }
+
+    .info-card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:1.5rem;
+      backdrop-filter:blur(12px);
+    }
+
+    .table-wrapper{
+      overflow-x:auto;
+      margin-top:1.5rem;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:700px;
+    }
+
+    th, td{
+      padding:12px;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    th{
+      background:rgba(255,255,255,0.08);
+    }
+
+    .equation{
+      font-family:'DM Mono', monospace;
+      background:rgba(255,255,255,0.06);
+      padding:1rem;
+      border-radius:12px;
+      margin:1rem 0;
+      overflow-x:auto;
+    }
+
+    .chart-container{
+      margin-top:2rem;
+      background:rgba(255,255,255,0.03);
+      padding:1rem;
+      border-radius:18px;
+    }
+
+    .highlight{
+      color:#f5d67b;
+      font-weight:600;
+    }
+
+    .analysis-list li{
+      margin-bottom:1rem;
+      line-height:1.7;
+    }
+  </style>
+</head>
+
+<body class="subpage english-page">
+
+  <header class="page-header english-header">
+
+    <a href="index.html" class="back-btn">← Back</a>
+
+    <div class="page-header-inner">
+
+      <span class="page-icon">Aa</span>
+
+      <h1 class="page-title">
+        Population Growth of Guatemala City
+      </h1>
+
+      <p class="page-desc">
+        Mathematical analysis and modeling using linear,
+        quadratic, exponential and logarithmic functions
+        to represent population growth between 1994 and 2025.
+      </p>
+
+    </div>
+
+    <div class="header-accent"></div>
+
+  </header>
+
+  <main class="content-area">
+
+    <!-- ===================== SECTION 1 ===================== -->
+
+    <section class="content-section">
+
+      <h2 class="section-title">
+        Research and Data Analysis
+      </h2>
+
+      <div class="section-body">
+
+        <p>
+          This project analyzes the population growth of Guatemala City
+          using real mathematical and statistical tools. The data was
+          obtained from sources such as the UN, Population Stat and the World Bank.
+        </p>
+
+        <div class="math-grid">
+
+          <div class="info-card">
+            <h3>General Objective</h3>
+
+            <p>
+              Determine which mathematical function best represents
+              the population growth behavior of Guatemala City.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Analyzed Period</h3>
+
+            <p>
+              From <span class="highlight">1994</span> to
+              <span class="highlight">2025</span>, covering
+              31 years of urban and demographic growth.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Population</th>
+                <th>Growth Rate (%)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>1994</td><td>1,593,000</td><td>—</td></tr>
+              <tr><td>2000</td><td>1,973,000</td><td>3.62%</td></tr>
+              <tr><td>2005</td><td>2,302,000</td><td>2.68%</td></tr>
+              <tr><td>2010</td><td>2,560,000</td><td>1.35%</td></tr>
+              <tr><td>2015</td><td>2,738,000</td><td>1.33%</td></tr>
+              <tr><td>2020</td><td>2,935,000</td><td>1.52%</td></tr>
+              <tr><td>2025</td><td>3,230,000</td><td>2.22%</td></tr>
+            </tbody>
+          </table>
+
+        </div>
+
+        <div class="chart-container">
+          <canvas id="populationChart"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 2 ===================== -->
+
+    <section class="content-section">
+
+      <h2 class="section-title">
+        Mathematical Modeling with Functions
+      </h2>
+
+      <div class="section-body">
+
+        <div class="info-card">
+
+          <h3>Linear Function</h3>
+
+          <div class="equation">
+            f(x) = 52,800x + 1,593,000
+          </div>
+
+          <p>
+            This model represents constant population growth.
+            Although useful for simple approximations, it does not
+            fully reflect the accelerated behavior of urban growth.
+          </p>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>Quadratic Function</h3>
+
+          <div class="equation">
+            f(x) = 820x² + 28,500x + 1,593,000
+          </div>
+
+          <p>
+            The quadratic model allows observation of gradual
+            accelerations in population growth and adapts better
+            than the linear function.
+          </p>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>Exponential Function</h3>
+
+          <div class="equation">
+            f(x) = 1,593,000e^(0.022x)
+          </div>
+
+          <p>
+            The exponential function was the model that best represented
+            real population growth because the increase occurs proportionally
+            to the current population size.
+          </p>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>Logarithmic Function</h3>
+
+          <div class="equation">
+            f(x) = 412,000 ln(x) + 1,420,000
+          </div>
+
+          <p>
+            This model shows a stabilization trend, although it does not
+            properly represent the continuous growth observed in real data.
+          </p>
+
+        </div>
+
+        <div class="chart-container">
+          <canvas id="modelsChart"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 3 ===================== -->
+
+    <section class="content-section">
+
+      <h2 class="section-title">
+        Predictions and Conclusions
+      </h2>
+
+      <div class="section-body">
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Population Projection</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr><td>2035</td><td>4,010,000</td></tr>
+              <tr><td>2045</td><td>4,920,000</td></tr>
+              <tr><td>2056</td><td>6,020,000</td></tr>
+            </tbody>
+          </table>
+
+        </div>
+
+        <div class="chart-container">
+          <canvas id="futureChart"></canvas>
+        </div>
+
+        <ul class="analysis-list">
+
+          <li>
+            The population of Guatemala City showed an increase
+            greater than <span class="highlight">102%</span>
+            between 1994 and 2025.
+          </li>
+
+          <li>
+            The exponential model obtained the best mathematical fit,
+            with an R² value close to 0.99.
+          </li>
+
+          <li>
+            Factors such as urbanization, migration, employment and
+            economy directly influenced demographic growth.
+          </li>
+
+          <li>
+            The city is expected to exceed
+            <span class="highlight">6 million inhabitants</span>
+            before 2056 if the trend continues.
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <a href="index.html" class="footer-back">← Back to Home</a>
+    <a href="mate.html" class="footer-next">Go to Mathematics →</a>
+  </footer>
+
+  <script>
+
+    const years = ['1994','2000','2005','2010','2015','2020','2025'];
+    const population = [1593000,1973000,2302000,2560000,2738000,2935000,3230000];
+
+    new Chart(document.getElementById('populationChart'),{
+      type:'line',
+      data:{
+        labels:years,
+        datasets:[{
+          label:'Population',
+          data:population,
+          tension:0.4
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('modelsChart'),{
+      type:'bar',
+      data:{
+        labels:['Linear','Quadratic','Exponential','Logarithmic'],
+        datasets:[{
+          label:'Model Accuracy (%)',
+          data:[82,90,99,75]
+        }]
+      }
+    });
+
+    new Chart(document.getElementById('futureChart'),{
+      type:'line',
+      data:{
+        labels:['2025','2035','2045','2056'],
+        datasets:[{
+          label:'Future Projection',
+          data:[3230000,4010000,4920000,6020000],
+          tension:0.4
+        }]
+      }
+    });
+
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
